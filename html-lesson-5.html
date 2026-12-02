@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="lang.js"></script>
+  <title>Images | junior code</title>
+  <link rel="stylesheet" href="junior.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="junior.html" class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      junior code
+    </a>
+    <span class="spacer"></span>
+    <a href="course-html.html" class="login">Back to course</a>
+  </header>
+
+  <main class="lesson-page" data-lesson="html-lesson-5">
+    <span class="tag">HTML basics &middot; Lesson 5 of <span data-lessons="html">15</span></span>
+    <h1>Images</h1>
+    <div class="lesson-meta">20 min</div>
+
+    <div class="lesson-body">
+      <p>Images make a page more interesting and easier to understand. In HTML you add an image with the <code>&lt;img&gt;</code> tag.</p>
+      <h2>The img tag</h2>
+      <p>The <code>&lt;img&gt;</code> tag has no closing tag and no content. It gets everything it needs from attributes:</p>
+      <pre><code>&lt;img src="sun.jpg" alt="A bright sun in a blue sky"&gt;</code></pre>
+      <ul>
+        <li><code>src</code> is the source: the path to the image file.</li>
+        <li><code>alt</code> is the alternative text: a short description of the image.</li>
+      </ul>
+      <h2>The src attribute</h2>
+      <p>The <code>src</code> attribute tells the browser where to find the image. If the image is in the same folder as your page, write just the file name. If it is inside a folder, write the folder name first:</p>
+      <pre><code>&lt;!-- Same folder as the page --&gt;
+&lt;img src="sun.jpg" alt="A bright sun"&gt;
+
+&lt;!-- Inside a folder called images --&gt;
+&lt;img src="images/sun.jpg" alt="A bright sun"&gt;</code></pre>
+      <h2>The alt attribute</h2>
+      <p>The <code>alt</code> text describes the image. It is shown if the image cannot load, it is read aloud by screen readers, and search engines use it too. Write a short description of what is in the picture.</p>
+      <p>If an image is only decoration and adds no information, leave the alt text empty:</p>
+      <pre><code>&lt;img src="line.png" alt=""&gt;</code></pre>
+      <h2>Width and height</h2>
+      <p>Use <code>width</code> and <code>height</code> to set the size of the image in pixels. If you set only one of them, the browser keeps the picture in proportion.</p>
+      <pre><code>&lt;img src="sun.jpg" alt="A bright sun" width="300"&gt;</code></pre>
+      <h2>Common image formats</h2>
+      <ul>
+        <li>JPG is good for photos.</li>
+        <li>PNG is good for sharp graphics and for images with a transparent background.</li>
+        <li>GIF is used for simple animations.</li>
+        <li>SVG is good for logos and icons, because it stays sharp at any size.</li>
+        <li>WebP is a modern format with small file sizes.</li>
+      </ul>
+      <h2>When the image does not show</h2>
+      <p>If you see a broken image icon, check these things:</p>
+      <ul>
+        <li>The file name is spelled exactly right, including the extension, like <code>.jpg</code>.</li>
+        <li>The path is right, and the image is in the folder you wrote.</li>
+        <li>The capital and small letters match, because <code>Sun.jpg</code> and <code>sun.jpg</code> are different names on many servers.</li>
+      </ul>
+      <h2>Good habits</h2>
+      <ul>
+        <li>Use clear file names without spaces, like <code>bright-sun.jpg</code>.</li>
+        <li>Keep image files small, so your page loads fast.</li>
+        <li>Always write a useful alt text.</li>
+      </ul>
+      <h2>Quick recap</h2>
+      <ul>
+        <li><code>&lt;img&gt;</code> adds an image, and it has no closing tag.</li>
+        <li><code>src</code> is the path to the file, and <code>alt</code> describes the image.</li>
+        <li><code>width</code> and <code>height</code> set the size in pixels.</li>
+      </ul>
+
+      <div class="callout">
+        <h2>Try it yourself</h2>
+        <p>The editor opens with two images. The first one is stored inside the code, so it loads and you see the picture. The second one points to <code>sun.jpg</code>, a file that does not exist in the editor, so the browser shows its <code>alt</code> text instead. Change the <code>alt</code> text of the second image and press Run to see it change. On your own pages, the file will be in your folder and the picture will load.</p>
+        <a href="ide.html?lang=html&amp;start=images" class="cta">Open the code editor</a>
+      </div>
+
+      <section class="challenge-box" id="challenge" data-challenge="html-5">
+        <span class="tag">Challenge</span>
+        <span class="challenge-done">&#10003; Completed</span>
+        <span class="challenge-worth">Worth <span data-points="html-5">10</span> points</span>
+        <h2>Add an image</h2>
+        <p>Add an image of the sun below the heading.</p>
+        <ul class="challenge-reqs">
+        <li>An img tag</li>
+        <li>The src is sun.jpg</li>
+        <li>The image has an alt text</li>
+        <li>The width is 300</li>
+        </ul>
+        <details>
+          <summary>Need a hint?</summary>
+          <p>The img tag has no closing tag. Add the attributes src, alt and width inside it, each one with a value in quotes.</p>
+        </details>
+        <a href="ide.html?lang=html&amp;challenge=html-5" class="cta">Start the challenge</a>
+      </section>
+    </div>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="html-lesson-4.html" class="lesson-btn">&larr; Previous lesson</a>
+      <a href="html-lesson-6.html" class="lesson-btn">Next: Audio &rarr;</a>
+    </nav>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+
+</body>
+</html>
