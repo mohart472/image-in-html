@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="lang.js"></script>
+  <title>Audio | junior code</title>
+  <link rel="stylesheet" href="junior.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="junior.html" class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      junior code
+    </a>
+    <span class="spacer"></span>
+    <a href="course-html.html" class="login">Back to course</a>
+  </header>
+
+  <main class="lesson-page" data-lesson="html-lesson-6">
+    <span class="tag">HTML basics &middot; Lesson 6 of <span data-lessons="html">15</span></span>
+    <h1>Audio</h1>
+    <div class="lesson-meta">20 min</div>
+
+    <div class="lesson-body">
+      <p>Audio lets your page play sound: a song, a podcast or a short sound effect. In HTML you add it with the <code>&lt;audio&gt;</code> tag, and the browser gives you a ready-made player.</p>
+      <h2>The audio tag</h2>
+      <p>The <code>&lt;audio&gt;</code> tag gets what it needs from attributes. Unlike <code>&lt;img&gt;</code>, it has a closing tag:</p>
+      <pre><code>&lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+      <ul>
+        <li><code>src</code> is the source: the path to the sound file.</li>
+        <li><code>controls</code> shows the player buttons: play, pause, volume and the progress bar.</li>
+      </ul>
+      <h2>The controls attribute</h2>
+      <p>Without <code>controls</code>, the player is invisible and visitors cannot play the sound. It is a boolean attribute: you write just the word, with no value.</p>
+      <h2>The src attribute</h2>
+      <p>It works like the <code>src</code> of an image. If the file is in the same folder as your page, write just the file name. If it is inside a folder, write the folder name first:</p>
+      <pre><code>&lt;!-- Same folder as the page --&gt;
+&lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;
+
+&lt;!-- Inside a folder called audio --&gt;
+&lt;audio src="audio/song.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+      <h2>More attributes</h2>
+      <ul>
+        <li><code>loop</code> plays the sound again when it ends.</li>
+        <li><code>muted</code> starts the sound with the volume off.</li>
+        <li><code>preload</code> tells the browser how much to load early: <code>none</code>, <code>metadata</code> or <code>auto</code>.</li>
+        <li><code>autoplay</code> starts the sound by itself. Most browsers block it, and it annoys visitors, so avoid it.</li>
+      </ul>
+      <h2>Several formats with source</h2>
+      <p>Not every browser plays every format. Put several <code>&lt;source&gt;</code> tags inside <code>&lt;audio&gt;</code>, and the browser uses the first one it can play. The text after them is a fallback for very old browsers:</p>
+      <pre><code>&lt;audio controls&gt;
+  &lt;source src="song.mp3" type="audio/mpeg"&gt;
+  &lt;source src="song.ogg" type="audio/ogg"&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;</code></pre>
+      <h2>Common audio formats</h2>
+      <ul>
+        <li>MP3 works almost everywhere. It is good for music and podcasts.</li>
+        <li>OGG is an open format with good quality at small sizes.</li>
+        <li>WAV is not compressed, so the files are big. It is fine for very short sounds.</li>
+        <li>M4A is common on Apple devices and works in most browsers.</li>
+      </ul>
+      <h2>When the audio does not play</h2>
+      <p>If the player is grey or nothing happens, check these things:</p>
+      <ul>
+        <li>The file name is spelled exactly right, including the extension, like <code>.mp3</code>.</li>
+        <li>The path is right, and the file is in the folder you wrote.</li>
+        <li>You added the <code>controls</code> attribute.</li>
+        <li>The browser supports the format of the file.</li>
+      </ul>
+      <h2>Good habits</h2>
+      <ul>
+        <li>Do not start sound automatically. Let the visitor press play.</li>
+        <li>Keep audio files small, so your page loads fast.</li>
+        <li>For speech, offer a text version for people who cannot hear the audio.</li>
+      </ul>
+      <h2>Quick recap</h2>
+      <ul>
+        <li><code>&lt;audio&gt;</code> adds sound, and it has a closing tag.</li>
+        <li><code>src</code> is the path to the file, and <code>controls</code> shows the player.</li>
+        <li>Use several <code>&lt;source&gt;</code> tags when you want more than one format.</li>
+      </ul>
+
+      <div class="callout">
+        <h2>Try it yourself</h2>
+        <p>The editor opens with three players. The editor has a sound file called <code>beep.wav</code> ready for you, so press play on the first player and listen. The second player points to <code>song.mp3</code>, a file that does not exist, so it cannot play. The third one uses a <code>&lt;source&gt;</code> tag and <code>loop</code>. Press Run, then add the <code>muted</code> attribute to one of the players and see what changes. On your own pages, the sound file will be in your folder.</p>
+        <a href="ide.html?lang=html&amp;start=audio" class="cta">Open the code editor</a>
+      </div>
+
+      <section class="challenge-box" id="challenge" data-challenge="html-6">
+        <span class="tag">Challenge</span>
+        <span class="challenge-done">&#10003; Completed</span>
+        <span class="challenge-worth">Worth <span data-points="html-6">10</span> points</span>
+        <h2>Add a podcast player</h2>
+        <p>Add an audio player for a podcast episode below the heading.</p>
+        <ul class="challenge-reqs">
+        <li>An audio tag</li>
+        <li>The player has the controls attribute</li>
+        <li>The src is episode.mp3</li>
+        <li>There is a fallback text inside the audio tag</li>
+        </ul>
+        <details>
+          <summary>Need a hint?</summary>
+          <p>The audio tag needs a closing tag. Add src and controls inside the opening tag, then write a short message between the opening and closing tags.</p>
+        </details>
+        <a href="ide.html?lang=html&amp;challenge=html-6" class="cta">Start the challenge</a>
+      </section>
+    </div>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="html-lesson-5.html" class="lesson-btn">&larr; Previous lesson</a>
+      <span class="lesson-btn disabled" aria-disabled="true">Next lesson (coming soon)</span>
+    </nav>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="progress.js"></script>
+
+</body>
+</html>
